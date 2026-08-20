@@ -1,0 +1,33 @@
+#!/bin/bash
+
+set -u
+
+SCRIPT_DIR="$(
+    cd -- "$(dirname -- "${BASH_SOURCE[0]}")" \
+    >/dev/null 2>&1 && pwd
+)"
+
+APP_DIR="$(
+    cd -- "$SCRIPT_DIR/.." \
+    >/dev/null 2>&1 && pwd
+)"
+
+PYTHON="/usr/bin/python3"
+MODULE="rsc_compresslab.gui.app"
+LOG="/tmp/rsc-compresslab.log"
+
+# Si se ejecuta desde SSH, intentar usar la sesión gráfica local.
+if [ -z "${DISPLAY:-}" ]; then
+    export DISPLAY=:0
+fi
+
+if [ -z "${XAUTHORITY:-}" ] && [ -f "$HOME/.Xauthority" ]; then
+    export XAUTHORITY="$HOME/.Xauthority"
+fi
+
+cd "$APP_DIR" || exit 1
+
+nohup "$PYTHON" -m "$MODULE" \
+    >"$LOG" 2>&1 &
+
+exit 0
