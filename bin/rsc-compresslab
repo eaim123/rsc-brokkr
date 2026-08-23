@@ -1,0 +1,77 @@
+#!/bin/bash
+
+set -u
+
+APP_DIR="/usr/lib/rsc-compresslab"
+PYTHON="/usr/bin/python3"
+MODULE="rsc_compresslab.gui.app"
+
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/rsc-compresslab"
+LOG="$STATE_DIR/app.log"
+
+show_help() {
+    cat <<'HELP'
+RSC CompressLab
+
+Uso:
+  rsc-compresslab start
+  rsc-compresslab status
+  rsc-compresslab version
+  rsc-compresslab help
+HELP
+}
+
+case "${1:-}" in
+
+    start)
+        mkdir -p "$STATE_DIR"
+
+        if [ -z "${DISPLAY:-}" ]; then
+            export DISPLAY=:0
+        fi
+
+        if [ -z "${XAUTHORITY:-}" ] && [ -f "$HOME/.Xauthority" ]; then
+            export XAUTHORITY="$HOME/.Xauthority"
+        fi
+
+        cd "$APP_DIR" || exit 1
+
+        nohup "$PYTHON" \
+            -m "$MODULE" \
+            >>"$LOG" 2>&1 &
+
+        PID=$!
+
+        echo "RSC CompressLab iniciado en segundo plano (PID: $PID)"
+        exit 0
+        ;;
+
+    status)
+        if pgrep -f \
+            "/usr/bin/python3 -m rsc_compresslab.gui.app" \
+            >/dev/null 2>&1
+        then
+            echo "RSC CompressLab está en ejecución"
+            exit 0
+        else
+            echo "RSC CompressLab no está en ejecución"
+            exit 1
+        fi
+        ;;
+
+    version)
+        echo "rsc-compresslab 0.1.0"
+        ;;
+
+    help|-h|--help|"")
+        show_help
+        ;;
+
+    *)
+        echo "ERROR: comando no reconocido: $1"
+        echo
+        show_help
+        exit 2
+        ;;
+
+esac
