@@ -1,6 +1,6 @@
-# RSC CompressLab
+# RSC Brokkr
 
-RSC CompressLab es una aplicación gráfica para Kali Linux orientada a la creación, inspección y extracción de archivos comprimidos.
+RSC Brokkr es una aplicación gráfica para Kali Linux orientada a la creación, inspección y extracción de archivos comprimidos.
 
 ## Características
 
@@ -31,7 +31,7 @@ RSC CompressLab es una aplicación gráfica para Kali Linux orientada a la creac
 
 ## Dependencias principales
 
-RSC CompressLab utiliza herramientas disponibles en Kali Linux:
+RSC Brokkr utiliza herramientas disponibles en Kali Linux:
 
 - Python 3
 - PySide6 / Qt 6
@@ -45,18 +45,18 @@ RSC CompressLab utiliza herramientas disponibles en Kali Linux:
 
 Durante el desarrollo:
 
-    cd ~/rsc-compresslab
-    /usr/bin/python3 -m rsc_compresslab.gui.app
+    cd ~/rsc-brokkr
+    /usr/bin/python3 -m rsc_brokkr.gui.app
 
 Con el launcher:
 
-    compresslab
+    brokkr
 
 ## Estructura
 
-    rsc_compresslab/
+    rsc_brokkr/
     ├── assets/
-    │   └── rsc-compresslab-logo.png
+    │   └── rsc-brokkr-logo.png
     ├── core/
     │   └── archive.py
     └── gui/

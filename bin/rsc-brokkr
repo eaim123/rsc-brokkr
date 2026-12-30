@@ -2,22 +2,22 @@
 
 set -u
 
-APP_DIR="/usr/lib/rsc-compresslab"
+APP_DIR="/usr/lib/rsc-brokkr"
 PYTHON="/usr/bin/python3"
-MODULE="rsc_compresslab.gui.app"
+MODULE="rsc_brokkr.gui.app"
 
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/rsc-compresslab"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/rsc-brokkr"
 LOG="$STATE_DIR/app.log"
 
 show_help() {
     cat <<'HELP'
-RSC CompressLab
+RSC Brokkr
 
 Uso:
-  rsc-compresslab start
-  rsc-compresslab status
-  rsc-compresslab version
-  rsc-compresslab help
+  rsc-brokkr start
+  rsc-brokkr status
+  rsc-brokkr version
+  rsc-brokkr help
 HELP
 }
 
@@ -42,25 +42,25 @@ case "${1:-}" in
 
         PID=$!
 
-        echo "RSC CompressLab iniciado en segundo plano (PID: $PID)"
+        echo "RSC Brokkr iniciado en segundo plano (PID: $PID)"
         exit 0
         ;;
 
     status)
         if pgrep -f \
-            "/usr/bin/python3 -m rsc_compresslab.gui.app" \
+            "/usr/bin/python3 -m rsc_brokkr.gui.app" \
             >/dev/null 2>&1
         then
-            echo "RSC CompressLab está en ejecución"
+            echo "RSC Brokkr está en ejecución"
             exit 0
         else
-            echo "RSC CompressLab no está en ejecución"
+            echo "RSC Brokkr no está en ejecución"
             exit 1
         fi
         ;;
 
     version)
-        echo "rsc-compresslab 0.1.0"
+        echo "rsc-brokkr 0.1.0"
         ;;
 
     help|-h|--help|"")

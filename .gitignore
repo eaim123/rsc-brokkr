@@ -90,3 +90,12 @@ Thumbs.db
 *.key
 *.p12
 *.pfx
+
+# Build artifacts
+.venv/
+build/
+dist/
+__pycache__/
+*.pyc
+*.bak
+*.bak-*

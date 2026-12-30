@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from rsc_compresslab.core.archive import (
+from rsc_brokkr.core.archive import (
     ArchiveError,
     IncorrectPasswordError,
     PasswordRequiredError,
@@ -49,18 +49,18 @@ ASSET_DIR = (
 
 APP_LOGO = (
     ASSET_DIR
-    / "rsc-compresslab-logo.png"
+    / "rsc-brokkr-logo.png"
 )
 
 
-class CompressLabWindow(QMainWindow):
+class BrokkrWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
         self.selected_sources: list[Path] = []
 
         self.setWindowTitle(
-            f"RSC CompressLab {VERSION}"
+            f"RSC Brokkr {VERSION}"
         )
 
         if APP_LOGO.is_file():
@@ -107,9 +107,13 @@ class CompressLabWindow(QMainWindow):
             content
         )
 
-        self.setCentralWidget(
-            scroll
-        )
+        central = QWidget()
+        main_layout = QVBoxLayout(central)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
+
+        self.setCentralWidget(central)
+        main_layout.addWidget(scroll, 1)
 
         root = QVBoxLayout(
             content
@@ -131,11 +135,29 @@ class CompressLabWindow(QMainWindow):
         # =====================================================
 
         header = QHBoxLayout()
+        header.setSpacing(18)
+
+        artwork = QLabel()
+        artwork.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        artwork.setStyleSheet("background: transparent; border: none;")
+
+        pixmap = QPixmap(str(ASSET_DIR / "brokkr.png"))
+
+        if not pixmap.isNull():
+            artwork.setPixmap(
+                pixmap.scaled(
+                    150,
+                    115,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+
 
         title_box = QVBoxLayout()
 
         title = QLabel(
-            "RSC CompressLab"
+            "RSC Brokkr"
         )
 
         title.setObjectName(
@@ -158,11 +180,13 @@ class CompressLabWindow(QMainWindow):
             subtitle
         )
 
-        header.addLayout(
-            title_box
-        )
+        header.addLayout(title_box, 1)
 
-        header.addStretch()
+        header.addWidget(
+            artwork,
+            0,
+            Qt.AlignmentFlag.AlignCenter,
+        )
 
         version = QLabel(
             f"Version {VERSION}"
@@ -172,9 +196,16 @@ class CompressLabWindow(QMainWindow):
             "versionLabel"
         )
 
-        header.addWidget(
-            version
+        version_box = QHBoxLayout()
+        version_box.addStretch()
+
+        version_box.addWidget(
+            version,
+            0,
+            Qt.AlignmentFlag.AlignVCenter,
         )
+
+        header.addLayout(version_box, 1)
 
         root.addLayout(
             header
@@ -330,7 +361,7 @@ class CompressLabWindow(QMainWindow):
         )
 
         footer_brand = QLabel(
-            "RSC CompressLab"
+            "RSC Brokkr"
         )
 
         footer_brand.setObjectName(
@@ -369,9 +400,12 @@ class CompressLabWindow(QMainWindow):
             footer_right
         )
 
-        root.addWidget(
-            footer
-        )
+        footer_container = QWidget()
+        footer_container_layout = QVBoxLayout(footer_container)
+        footer_container_layout.setContentsMargins(34, 6, 34, 14)
+        footer_container_layout.addWidget(footer)
+
+        main_layout.addWidget(footer_container, 0)
 
 
     def build_compress_page(self):
@@ -673,7 +707,7 @@ class CompressLabWindow(QMainWindow):
         )
 
         password_note = QLabel(
-            "RSC CompressLab no almacena la contraseña."
+            "RSC Brokkr no almacena la contraseña."
         )
 
         password_note.setObjectName(
@@ -1099,74 +1133,74 @@ class CompressLabWindow(QMainWindow):
             """
             QMainWindow,
             QWidget {
-                background-color: #050b12;
-                color: #edf6fc;
+                background-color: #100d0b;
+                color: #f2e6da;
                 font-family: "Segoe UI";
                 font-size: 14px;
             }
 
             QScrollArea {
                 border: none;
-                background: #050b12;
+                background: #100d0b;
             }
 
             QLabel#mainTitle {
                 font-size: 30px;
                 font-weight: 800;
-                color: #edf6fc;
+                color: #f2e6da;
             }
 
             QLabel#subtitle {
-                color: #8fa7b8;
+                color: #b5a090;
                 font-size: 14px;
             }
 
             QLabel#versionLabel {
-                color: #8fa7b8;
+                color: #b5a090;
                 padding: 6px 12px;
-                border: 1px solid #1c3448;
+                border: 1px solid #503526;
                 border-radius: 12px;
-                background: #07111b;
+                background: #15110e;
             }
 
             QLabel#appThumbnail {
-                background-color: #07111b;
-                border: 1px solid #24445d;
+                background-color: #15110e;
+                border: 1px solid #654532;
                 border-radius: 12px;
                 padding: 4px;
             }
 
             QFrame#separator {
-                color: #1c3448;
-                background: #1c3448;
+                color: #503526;
+                background: #503526;
                 max-height: 1px;
             }
 
             QFrame#panel {
-                background-color: #091522;
-                border: 1px solid #1c3448;
+                background-color: #1c1713;
+                border: 1px solid #503526;
                 border-radius: 14px;
             }
 
             QLabel#panelTitle {
                 font-size: 22px;
                 font-weight: 700;
-                color: #edf6fc;
+                color: #f2e6da;
             }
 
             QLabel#panelDescription {
-                color: #8fa7b8;
+                color: #b5a090;
                 font-size: 14px;
             }
 
             QLabel#fieldLabel {
-                color: #c7d8e5;
+                color: #ddc5b1;
                 font-weight: 650;
                 margin-top: 4px;
             }
 
             QLabel#helperText {
-                color: #7890a2;
+                color: #a18a78;
                 font-size: 12px;
             }
 
@@ -1176,13 +1210,13 @@ class CompressLabWindow(QMainWindow):
             }
 
             QFrame#footer {
-                background-color: #07111b;
-                border: 1px solid #1c3448;
+                background-color: #15110e;
+                border: 1px solid #503526;
                 border-radius: 8px;
             }
 
             QLabel#footerBrand {
-                color: #58d8ff;
+                color: #ffad60;
                 font-size: 12px;
                 font-weight: 700;
                 background: transparent;
@@ -1190,7 +1224,7 @@ class CompressLabWindow(QMainWindow):
             }
 
             QLabel#footerLabel {
-                color: #6f8799;
+                color: #a18a78;
                 font-size: 12px;
                 background: transparent;
                 border: none;
@@ -1200,20 +1234,20 @@ class CompressLabWindow(QMainWindow):
             QComboBox,
             QListWidget,
             QTextEdit {
-                background-color: #07111b;
-                color: #edf6fc;
-                border: 1px solid #24445d;
+                background-color: #15110e;
+                color: #f2e6da;
+                border: 1px solid #654532;
                 border-radius: 8px;
                 padding: 9px;
-                selection-background-color: #00a8ff;
-                selection-color: #001018;
+                selection-background-color: #d97732;
+                selection-color: #100d0b;
             }
 
             QLineEdit:focus,
             QComboBox:focus,
             QListWidget:focus,
             QTextEdit:focus {
-                border: 1px solid #00a8ff;
+                border: 1px solid #d97732;
             }
 
             QComboBox::drop-down {
@@ -1226,71 +1260,71 @@ class CompressLabWindow(QMainWindow):
             }
 
             QPushButton {
-                background-color: #0d1c2a;
-                color: #dce9f2;
-                border: 1px solid #28516d;
+                background-color: #251c16;
+                color: #e8d5c4;
+                border: 1px solid #795039;
                 border-radius: 8px;
                 padding: 10px 16px;
                 font-weight: 600;
             }
 
             QPushButton:hover {
-                background-color: #12314a;
-                border: 1px solid #00a8ff;
-                color: #58d8ff;
+                background-color: #39271c;
+                border: 1px solid #d97732;
+                color: #ffad60;
             }
 
             QPushButton:pressed {
-                background-color: #07111b;
+                background-color: #15110e;
             }
 
             QPushButton#primaryButton {
-                background-color: #00a8ff;
-                color: #001018;
-                border: 1px solid #00a8ff;
+                background-color: #d97732;
+                color: #100d0b;
+                border: 1px solid #d97732;
                 font-weight: 800;
                 padding: 11px 22px;
             }
 
             QPushButton#primaryButton:hover {
-                background-color: #58d8ff;
-                border: 1px solid #58d8ff;
+                background-color: #ffad60;
+                border: 1px solid #ffad60;
             }
 
             QPushButton#modeButton {
-                background-color: #07111b;
-                color: #91a8b8;
-                border: 1px solid #1f3a4e;
+                background-color: #15110e;
+                color: #b5a090;
+                border: 1px solid #503526;
                 padding: 10px 20px;
             }
 
             QPushButton#modeButton:hover {
-                color: #58d8ff;
-                border: 1px solid #00a8ff;
+                color: #ffad60;
+                border: 1px solid #d97732;
             }
 
             QPushButton#modeButtonActive {
-                background-color: rgba(0, 168, 255, 0.16);
-                color: #58d8ff;
-                border: 1px solid #00a8ff;
+                background-color: rgba(217, 119, 50, 0.16);
+                color: #ffad60;
+                border: 1px solid #d97732;
                 padding: 10px 20px;
                 font-weight: 700;
             }
 
             QScrollBar:vertical {
-                background: #07111b;
+                background: #15110e;
                 width: 12px;
                 margin: 0;
             }
 
             QScrollBar::handle:vertical {
-                background: #24445d;
+                background: #654532;
                 min-height: 30px;
                 border-radius: 6px;
             }
 
             QScrollBar::handle:vertical:hover {
-                background: #00a8ff;
+                background: #d97732;
             }
 
             QScrollBar::add-line:vertical,
@@ -1477,7 +1511,7 @@ class CompressLabWindow(QMainWindow):
         if not self.selected_sources:
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "Seleccione al menos un archivo o carpeta.",
             )
             return
@@ -1491,7 +1525,7 @@ class CompressLabWindow(QMainWindow):
         if not destination:
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "Indique el archivo de salida.",
             )
             return
@@ -1527,7 +1561,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.critical(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 str(exc),
             )
 
@@ -1539,7 +1573,7 @@ class CompressLabWindow(QMainWindow):
 
         QMessageBox.information(
             self,
-            "RSC CompressLab",
+            "RSC Brokkr",
             (
                 f"{result.message}\n\n"
                 f"{result.archive_path}"
@@ -1628,7 +1662,7 @@ class CompressLabWindow(QMainWindow):
         if not archive_path:
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "Seleccione un archivo comprimido.",
             )
             return
@@ -1636,7 +1670,7 @@ class CompressLabWindow(QMainWindow):
         if not destination:
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "Seleccione la carpeta de destino.",
             )
             return
@@ -1661,7 +1695,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "El archivo requiere una contraseña.",
             )
 
@@ -1674,7 +1708,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.critical(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "La contraseña es incorrecta.",
             )
 
@@ -1687,7 +1721,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.critical(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 str(exc),
             )
 
@@ -1699,7 +1733,7 @@ class CompressLabWindow(QMainWindow):
 
         QMessageBox.information(
             self,
-            "RSC CompressLab",
+            "RSC Brokkr",
             (
                 f"{result.message}\n\n"
                 f"Destino:\n{destination}"
@@ -1739,7 +1773,7 @@ class CompressLabWindow(QMainWindow):
         if not archive_path:
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "Seleccione un archivo comprimido.",
             )
             return
@@ -1772,7 +1806,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.warning(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "El archivo requiere una contraseña.",
             )
 
@@ -1785,7 +1819,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.critical(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 "La contraseña es incorrecta.",
             )
 
@@ -1798,7 +1832,7 @@ class CompressLabWindow(QMainWindow):
 
             QMessageBox.critical(
                 self,
-                "RSC CompressLab",
+                "RSC Brokkr",
                 str(exc),
             )
 
@@ -1827,9 +1861,30 @@ def main():
         "Fusion"
     )
 
-    window = CompressLabWindow()
+    app.setAttribute(
+        Qt.ApplicationAttribute.AA_DontUseNativeDialogs,
+        True,
+    )
+
+    window = BrokkrWindow()
+
+    screen = app.primaryScreen()
+
+    if screen is not None:
+        available = screen.availableGeometry()
+
+        window.resize(
+            min(window.width(), available.width() - 20),
+            min(window.height(), available.height() - 60),
+        )
 
     window.show()
+    app.processEvents()
+
+    if screen is not None:
+        frame = window.frameGeometry()
+        frame.moveCenter(available.center())
+        window.move(frame.topLeft())
 
     sys.exit(
         app.exec()

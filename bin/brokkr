@@ -13,8 +13,8 @@ APP_DIR="$(
 )"
 
 PYTHON="/usr/bin/python3"
-MODULE="rsc_compresslab.gui.app"
-LOG="/tmp/rsc-compresslab.log"
+MODULE="rsc_brokkr.gui.app"
+LOG="/tmp/rsc-brokkr.log"
 
 # Si se ejecuta desde SSH, intentar usar la sesión gráfica local.
 if [ -z "${DISPLAY:-}" ]; then
